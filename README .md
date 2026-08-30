@@ -29,5 +29,5 @@ This tool accepts a raw `git diff` output as input, passes it through an AI pipe
 - **Monthly Total:** 300 × $0.000330 = $0.099 (~$0.10/month)
 
 ## Live Deployment
-- **Frontend URL:** [INSERT_YOUR_FRONTEND_URL_HERE]
-- **Backend URL:** [INSERT_YOUR_BACKEND_URL_HERE]
+- **Frontend URL:** https://frabjous-bonbon-1212da.netlify.app
+- **Backend URL:** https://git-diff-pr-writer.onrender.com
