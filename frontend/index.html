@@ -1,70 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Git Diff → PR Writer</title>
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       max-width: 800px;
       margin: 40px auto;
       padding: 0 20px;
-      line-height: 1.6;
-      color: #333;
+      background-color: #0d1117;
+      color: #c9d1d9;
     }
+    h1 { color: #58a6ff; }
     textarea {
       width: 100%;
       height: 200px;
-      font-family: monospace;
-      padding: 12px;
-      box-sizing: border-box;
-      border: 1px solid #ccc;
+      background-color: #161b22;
+      color: #f0f6fc;
+      border: 1px solid #30363d;
       border-radius: 6px;
+      padding: 12px;
+      font-family: monospace;
+      box-sizing: border-box;
+      resize: vertical;
     }
     button {
-      padding: 12px 24px;
-      background-color: #0066cc;
+      background-color: #238636;
       color: white;
       border: none;
+      padding: 10px 20px;
       border-radius: 6px;
       font-weight: bold;
       cursor: pointer;
-    }
-    button:disabled {
-      background-color: #a0a0a0;
-      cursor: not-allowed;
-    }
-    pre {
-      background: #f4f4f4;
-      padding: 16px;
-      border-radius: 6px;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-    }
-    .error {
-      color: #d93025;
       margin-top: 10px;
+    }
+    button:disabled { background-color: #21262d; color: #8b949e; cursor: not-allowed; }
+    #error { color: #f85149; margin-top: 10px; font-weight: bold; }
+    #loading { color: #e3b341; margin-top: 10px; display: none; }
+    #output {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 16px;
+      margin-top: 20px;
+      white-space: pre-wrap;
     }
   </style>
 </head>
 <body>
+  <h1>Git Diff → PR Writer</h1>
+  <p>Paste your git diff below to automatically generate a Pull Request description:</p>
 
-  <h1>Git Diff → PR Description Writer</h1>
-  <p>Paste your git diff output below to generate a detailed pull request description.</p>
-  
-  <textarea id="diffInput" placeholder="Paste 'git diff' output here..."></textarea>
-  <br><br>
+  <textarea id="diffInput" placeholder="Paste git diff here..."></textarea>
+  <br />
   <button id="submitBtn" onclick="generatePR()">Generate PR Description</button>
 
-  <div id="loading" style="display:none; margin-top: 15px;">Generating PR description...</div>
-  <div id="error" class="error"></div>
-  
-  <h3>Generated PR Description:</h3>
-  <pre id="output">Output will appear here...</pre>
+  <div id="loading">Generating PR description...</div>
+  <div id="error"></div>
+  <pre id="output"></pre>
 
   <script>
-    // UPDATE THIS VARIABLE TO YOUR LIVE RENDER URL AFTER DEPLOYING BACKEND
+    // Live Render Backend Endpoint
     const BACKEND_URL = 'https://git-diff-pr-writer.onrender.com';
 
     async function generatePR() {
@@ -103,6 +101,5 @@
       }
     }
   </script>
-
 </body>
 </html>
